@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "repo-graph-kit"
+version = "0.2.0"
+description = "Python repo graph builder with AST parsing, SCC, centrality, graph diffing, dead-code candidates, JSON, and Mermaid export."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+  { name = "Akash Birajdar" }
+]
+license = { text = "MIT" }
+keywords = ["static-analysis", "repo-graph", "ast", "code-graph", "python"]
+dependencies = []
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+  "Topic :: Software Development :: Quality Assurance",
+]
+
+[project.optional-dependencies]
+dev = ["build>=1.2", "pytest>=8.0", "twine>=5.0"]
+
+[project.scripts]
+repo-graph = "repo_graph_kit.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
